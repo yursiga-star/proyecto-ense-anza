@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del lenguaje cotidiano al lenguaje algebraico</title>
+<meta name="description" content="Ambiente de aprendizaje: introducción al lenguaje algebraico. Video, guía de estudio, diapositivas y tres actividades interactivas con retroalimentación.">
+<link rel="icon" href="euc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#2f6fb0; --verde-osc:#1f4170; --verde-cl:#e3eefb;
+  --oro:#f5973a; --oro-cl:#fdebd6;
+  --verde2:#3aa66f; --rosa:#e8607a; --azul:#3d82c8;
+  --crema:#f4f8fd; --papel:#ffffff; --tinta:#1f2f46; --suave:#5a6b82; --linea:#d5e2f1;
+  --ok:#2a9060; --ok-bg:#ddf3e8; --mal:#d14461; --mal-bg:#fde4ea;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:'Nunito Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;margin:0 0 .5em;color:var(--verde-osc)}
+a{color:var(--verde)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:6px}
+
+/* Encabezado */
+.top{background:var(--verde-osc);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #1f417033}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex:none}
+.brand img{height:44px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.brand b{font-family:'Fraunces',serif;font-size:1.02rem;line-height:1.1;display:block}
+.brand small{opacity:.75;font-size:.74rem;display:block}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 11px;border-radius:999px}
+nav a:hover{background:#ffffff22}
+@media(max-width:860px){nav{display:none}.brand small{display:none}}
+
+/* Héroe */
+.hero{background:linear-gradient(180deg,#d9e8f9 0%,#eaf2fb 70%,var(--crema) 100%);color:var(--verde-osc);position:relative;overflow:hidden}
+.sim{position:absolute;font-family:'Fraunces',serif;font-weight:600;pointer-events:none;opacity:.55;user-select:none}
+.hero .wrap{padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.kick{display:inline-block;background:var(--rosa);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{color:var(--verde-osc);font-size:clamp(2rem,5.2vw,3.5rem);max-width:17ch;font-weight:700}
+.hero h1 .multi span{text-shadow:2px 2px 0 #1f417022}
+.hero p{max-width:56ch;font-size:1.12rem;margin:0 0 26px;color:#33496a}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:800;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:12px 22px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0003}
+.btn.oro{background:var(--oro);color:#3a2200}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.borde{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+.btn.sec{background:#ffffff1f;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Secciones */
+section{padding:56px 0 8px}
+.eyebrow{color:var(--verde);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.lead{color:var(--suave);max-width:62ch;margin:0 0 24px}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:24px}
+
+/* Ruta */
+.ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;counter-reset:p}
+.ruta li{counter-increment:p}
+.ruta a{display:block;height:100%;text-decoration:none;color:inherit;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:16px 18px 16px 62px;position:relative;transition:border-color .15s,transform .15s}
+.ruta a:hover{border-color:var(--verde);transform:translateY(-2px)}
+.ruta a::before{content:counter(p);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--verde-cl);color:var(--verde);font-weight:800;display:grid;place-items:center;font-family:'Fraunces',serif}
+.ruta a.hecho::before{content:"✓";background:var(--ok);color:#fff}
+.ruta b{display:block;color:var(--verde-osc)}
+.ruta span{font-size:.88rem;color:var(--suave)}
+
+/* Ideas */
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.idea{background:var(--papel);border:1px solid var(--linea);border-left:6px solid var(--oro);border-radius:var(--r);padding:16px 18px}
+.idea:nth-child(2){border-left-color:var(--verde2)}.idea:nth-child(3){border-left-color:var(--rosa)}.idea:nth-child(4){border-left-color:var(--azul)}
+.idea h3{font-size:1.05rem;margin-bottom:.3em}
+.idea p{margin:0;font-size:.95rem}
+.m{font-family:'Fraunces',Georgia,serif;font-weight:600;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-family:'Fraunces',serif;font-weight:600;font-size:.92em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 2px}
+.fr>span:last-child{padding-top:2px}
+
+/* Recursos */
+.recursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.video{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--verde-osc);display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.video iframe{width:100%;height:100%;border:0}
+.recurso h3{font-size:1.2rem}
+.recurso p{color:var(--suave);margin:0 0 16px}
+.recurso .acciones{display:flex;gap:10px;flex-wrap:wrap}
+.ico{font-size:2rem;margin-bottom:6px}
+
+/* Actividades */
+.act{margin-bottom:30px}
+.act-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--verde);color:#fff;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem}
+.act-head h3{margin:0 0 2px;font-size:1.35rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;background:var(--oro-cl);color:#8a4a00;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.instr{background:var(--verde-cl);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-weight:600}
+.estado{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:14px 0 0;font-weight:700}
+.estado .chip{background:#eef3ef;border-radius:999px;padding:4px 14px;font-size:.92rem}
+.msg{min-height:1.6em;margin:12px 0 0;font-weight:700}
+.msg.ok{color:var(--ok)} .msg.mal{color:var(--mal)}
+
+/* A1 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.col{display:flex;flex-direction:column;gap:10px}
+.col h4{margin:0;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--linea);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:48px;transition:border-color .12s,background .12s,transform .12s}
+.opt:hover:not([disabled]){border-color:var(--verde)}
+.opt.sel{border-color:var(--oro);background:var(--oro-cl);transform:scale(1.01)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.opt.mal{border-color:var(--mal);background:var(--mal-bg);animation:sac .35s}
+.opt.expr{text-align:center;font-size:1.15rem}
+@keyframes sac{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:600px){.cols{grid-template-columns:1fr}}
+
+/* A2 */
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tj{background:#fff;border:2px solid var(--linea);border-radius:14px;padding:14px}
+.tj .txt{font-weight:700;margin-bottom:10px;min-height:3em}
+.tj .txt .m{color:var(--verde-osc);font-size:1.05em}
+.tj .bt{display:flex;gap:8px}
+.tj .bt button{flex:1;font:inherit;font-weight:800;border-radius:10px;border:2px solid var(--linea);background:#fff;padding:8px;cursor:pointer}
+.tj .bt button:hover{border-color:var(--verde)}
+.tj .fb{margin-top:10px;font-size:.93rem;font-weight:600}
+.tj.ok{border-color:var(--ok);background:var(--ok-bg)}
+.tj.mal{border-color:var(--mal);background:var(--mal-bg)}
+.tj.ok .bt,.tj.mal .bt{display:none}
+
+/* A3 */
+.preg{border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:14px;background:#fff}
+.preg.ok{border-color:var(--ok)} .preg.mal{border-color:var(--mal)}
+.preg .q{font-weight:800;margin-bottom:10px}
+.preg .q small{display:inline-block;background:var(--verde);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:.8rem}
+.ops{display:grid;gap:8px}
+.ops label{display:flex;align-items:center;gap:10px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.ops label:hover{border-color:var(--verde)}
+.ops input{accent-color:var(--verde);width:18px;height:18px}
+.ops label.c{border-color:var(--ok);background:var(--ok-bg)}
+.ops label.w{border-color:var(--mal);background:var(--mal-bg)}
+.preg .fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600}
+.preg.ok .fb{background:var(--ok-bg)} .preg.mal .fb{background:var(--mal-bg)}
+.preg .go{margin-top:12px}
+.final{background:var(--verde-osc);color:#fff;border-radius:var(--r);padding:24px;text-align:center;margin-top:10px}
+.final h3{color:var(--oro);margin-bottom:.2em;font-size:1.6rem}
+
+/* Pie */
+.cierre{background:var(--verde-osc);color:#d7e6dd;margin-top:64px;padding:40px 0 32px;font-size:.92rem}
+.cierre h3{color:#fff;font-size:1.1rem}
+.cierre a{color:var(--oro)}
+.cierre ul{padding-left:18px;margin:0 0 16px}
+.cierre .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.cierre .u{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #ffffff22}
+.cierre .u img{height:38px;background:#fff;border-radius:8px;padding:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <img src="euc.png" alt="Logo de la Universidad de Córdoba" onerror="this.style.display='none'">
+      <span><b>Universidad de Córdoba</b><small>Práctica y Enseñanza de las Matemáticas</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#ruta">Ruta</a>
+      <a href="#tema">Tema</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#creditos">Créditos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <span class="sim" style="left:1.5%;top:12%;font-size:2.6rem;color:#e8607a">x</span>
+  <span class="sim" style="left:1.5%;top:60%;font-size:2.4rem;color:#3aa66f">3</span>
+  <span class="sim" style="right:6%;top:10%;font-size:2.8rem;color:#3aa66f">+</span>
+  <span class="sim" style="right:9%;top:48%;font-size:3.6rem;color:#f5973a">?</span>
+  <span class="sim" style="right:24%;bottom:10%;font-size:3rem;color:#3d82c8">2x</span>
+  <span class="sim" style="left:42%;top:6%;font-size:2.2rem;color:#e8607a">y</span>
+  <div class="wrap">
+    <span class="kick">Ambiente de aprendizaje · Matemáticas escolares</span>
+    <h1>Del lenguaje cotidiano al lenguaje <span class="multi">algebraico</span></h1>
+    <p>Aprende a traducir frases a expresiones con letras y números: mira el video, estudia la guía y practica con tres actividades que te dicen al instante si vas bien.</p>
+    <a class="btn oro" href="#ruta">Empezar el recorrido ↓</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="ruta">
+  <div class="eyebrow">Tu ruta</div>
+  <h2>¿Por dónde empiezo?</h2>
+  <p class="lead">Sigue los pasos en orden. Cuando completes una actividad, aparecerá una marca ✓ en este recorrido.</p>
+  <ol class="ruta">
+    <li><a href="#video" data-k="video"><b>Mira el video</b><span>Idea general y ejemplos resueltos</span></a></li>
+    <li><a href="#guia" data-k="guia"><b>Lee la guía y las diapositivas</b><span>Definiciones, errores comunes y ejercicios</span></a></li>
+    <li><a href="#act1" data-k="a1"><b>Actividad 1 · Emparejar</b><span>Reconoce la expresión de cada frase</span></a></li>
+    <li><a href="#act2" data-k="a2"><b>Actividad 2 · Clasificar</b><span>Detecta traducciones erróneas</span></a></li>
+    <li><a href="#act3" data-k="a3"><b>Actividad 3 · Cuestionario</b><span>Aplica lo aprendido en problemas</span></a></li>
+  </ol>
+</section>
+
+<section id="tema">
+  <div class="eyebrow">El tema</div>
+  <h2>¿Qué es el lenguaje algebraico?</h2>
+  <p class="lead">Es una forma de escribir con símbolos lo que decimos con palabras. Una letra representa una cantidad que puede cambiar o que todavía no conocemos.</p>
+  <div class="ideas">
+    <div class="idea"><h3>Una letra, una cantidad</h3><p>Si tengo cierta cantidad de dinero, la llamo <span class="m">x</span>. Si mi mamá me regala $5 000, ahora tengo <span class="m">x + 5000</span>.</p></div>
+    <div class="idea"><h3>Doble no es cuadrado</h3><p>El doble de un número es <span class="m">2x</span> (multiplicar por 2). El cuadrado es <span class="m">x²</span>, es decir, <span class="m">x · x</span>.</p></div>
+    <div class="idea"><h3>El orden importa</h3><p>«Siete menos un número» es <span class="m">7 − x</span>, pero «un número menos siete» es <span class="m">x − 7</span>.</p></div>
+    <div class="idea"><h3>Coeficiente y constante</h3><p>En <span class="m">4x + 7</span>, el 4 multiplica a la letra (coeficiente) y el 7 está solo (constante).</p></div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="eyebrow">Para estudiar</div>
+  <h2>Video, guía y diapositivas</h2>
+  <p class="lead">Empieza por el video; la guía y las diapositivas explican lo mismo con más detalle y ejercicios.</p>
+  <div class="recursos">
+    <div class="card recurso" id="video">
+      <div class="video" id="videoBox">
+        <div><div class="ico">🎬</div><b>El video estará disponible aquí</b><br></div>
+      </div>
+      <h3 style="margin-top:16px">Video explicativo</h3>
+      <p>Explicación del tema con ejemplos resueltos en pantalla.</p>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="card recurso" id="guia">
+        <div class="ico">📘</div>
+        <h3>Guía de estudio (PDF)</h3>
+        <p>Definiciones, ejemplos paso a paso, errores comunes, ejercicios con respuestas y un problema de contexto.</p>
+        <div class="acciones">
+          <a class="btn verde" id="lnkPdf" target="_blank" rel="noopener" data-done="guia">Abrir la guía</a>
+        </div>
+      </div>
+      <div class="card recurso" id="diapos">
+        <div class="ico">🖥️</div>
+        <h3>Diapositivas</h3>
+        <p>Una idea por diapositiva, con una pregunta para discutir en clase.</p>
+        <div class="acciones">
+          <a class="btn verde" id="lnkPpt" target="_blank" rel="noopener" data-done="guia">Abrir las diapositivas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="actividades">
+  <div class="eyebrow">Practica</div>
+  <h2>Tres actividades con retroalimentación</h2>
+  <p class="lead">Hazlas en orden: primero <b>reconoces</b>, luego <b>detectas errores</b> y al final <b>aplicas</b>. Puedes repetirlas las veces que quieras.</p>
+
+  <!-- ACTIVIDAD 1 -->
+  <article class="card act" id="act1">
+    <div class="act-head">
+      <div class="num">1</div>
+      <div><span class="tag">Emparejar</span><h3>Une cada frase con su expresión</h3></div>
+    </div>
+    <p class="instr">Toca una frase y luego la expresión algebraica que la representa. Lee la frase completa antes de elegir: <u>el orden importa</u>.</p>
+    <div class="cols">
+      <div class="col" id="a1f"><h4>Frases</h4></div>
+      <div class="col" id="a1e"><h4>Expresiones</h4></div>
+    </div>
+    <div class="msg" id="a1m" aria-live="polite"></div>
+    <div class="estado">
+      <span class="chip">Parejas: <b id="a1p">0</b>/10</span>
+      <span class="chip">Intentos fallidos: <b id="a1x">0</b></span>
+      <button class="btn borde" id="a1r">Reiniciar</button>
+    </div>
+  </article>
+
+  <!-- ACTIVIDAD 2 -->
+  <article class="card act" id="act2">
+    <div class="act-head">
+      <div class="num">2</div>
+      <div><span class="tag">Clasificar</span><h3>¿Bien o mal traducida?</h3></div>
+    </div>
+    <p class="instr">Lee cada tarjeta y decide si la traducción es correcta. Si crees que está mal, piensa cuál sería la expresión correcta: te la mostraremos al responder.</p>
+    <div class="tarjetas" id="a2t"></div>
+    <div class="estado">
+      <span class="chip">Respondidas: <b id="a2n">0</b>/10</span>
+      <span class="chip">Aciertos: <b id="a2a">0</b></span>
+      <button class="btn borde" id="a2r">Reiniciar</button>
+    </div>
+    <div class="msg" id="a2m" aria-live="polite"></div>
+  </article>
+
+  <!-- ACTIVIDAD 3 -->
+  <article class="card act" id="act3">
+    <div class="act-head">
+      <div class="num">3</div>
+      <div><span class="tag">Cuestionario</span><h3>Aplica lo aprendido</h3></div>
+    </div>
+    <p class="instr">Responde cada pregunta y pulsa «Comprobar». Verás si acertaste y una explicación de la respuesta.</p>
+    <div id="a3q"></div>
+    <div id="a3f"></div>
+  </article>
+</section>
+
+</div>
+</main>
+
+<footer class="cierre" id="creditos">
+  <div class="wrap">
+    <div class="cols2">
+      <div>
+        <h3>Créditos</h3>
+        <ul>
+          <li>Proyecto: <em>Ambiente de aprendizaje de un tema de matemáticas</em>.</li>
+          <li>Curso: Práctica y Enseñanza de las Matemáticas · Departamento de Matemáticas y Estadística · Universidad de Córdoba.</li>
+          <li>Video, guía, diapositivas y actividades de elaboración propia.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fuentes y referencias</h3>
+        <ul>
+          <li>Ministerio de Educación Nacional [MEN] (1998). <em>Matemáticas. Lineamientos Curriculares</em>. Bogotá: MEN.</li>
+          <li>MEN (2006). <em>Estándares Básicos de Competencias en Matemáticas</em>. Bogotá: MEN.</li>
+          <li>MEN (2016). <em>Derechos Básicos de Aprendizaje. Matemáticas, versión 2</em>. Bogotá: MEN. <a href="https://colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-matematicas" target="_blank" rel="noopener">Colombia Aprende</a>.</li>
+          <li>Vasco, C. E. (2002). <em>El pensamiento variacional y la modelación matemática</em>. <a href="https://funes.uniandes.edu.co/wp-content/uploads/tainacan-items/32454/1142293/Vasco2002El.pdf" target="_blank" rel="noopener">Ver documento</a>.</li>
+          <li>Socas, M. M. (2011). La enseñanza del álgebra en la educación obligatoria. Aportaciones de la investigación. <em>Números, 77</em>, 5–34. <a href="https://funes.uniandes.edu.co/funes-documentos/la-ensenanza-del-algebra-en-la-educacion-obligatoria-aportaciones-de-la-investigacion" target="_blank" rel="noopener">Ver documento</a>.</li>
+          <li>Küchemann, D. (1981). Algebra. En K. Hart (Ed.), <em>Children's Understanding of Mathematics: 11–16</em> (pp. 102–119). Londres: John Murray.</li>
+          <li>Tipos de actividad consultados solo como referencia: <a href="https://wordwall.net/es/community" target="_blank" rel="noopener">Wordwall</a>, <a href="https://learningapps.org" target="_blank" rel="noopener">LearningApps</a>, <a href="https://www.geogebra.org/materials" target="_blank" rel="noopener">GeoGebra</a>, <a href="https://phet.colorado.edu/es/" target="_blank" rel="noopener">PhET</a>, <a href="https://teacher.desmos.com" target="_blank" rel="noopener">Desmos</a>.</li>
+          <li>Tipografías: Fraunces y Nunito Sans (Google Fonts, licencia OFL).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="u">
+      <img src="euc.png" alt="" onerror="this.style.display='none'">
+      <span>Universidad de Córdoba · Montería, Colombia · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIGURACIÓN (edita aquí) ============ */
+const CONFIG = {
+  pdf: "https://www.mediafire.com/file/txwqga9duoe8xcn/Proyecto_Ense%25C3%25B1anza_%25282%2529.pdf/file",
+  diapositivas: "https://www.mediafire.com/file/y85a7fpw5hyv31a/Lenguaje_algebraico_diapositivas.pptx/file",
+  // Pega aquí el enlace de inserción de YouTube, p. ej. "https://www.youtube.com/embed/XXXXXXXXXXX"
+  videoEmbed: "https://www.youtube.com/embed/I8AYtBh9q8g",
+  // Enlace directo al video (por si prefieres un botón en lugar de insertarlo)
+  videoUrl: "https://youtu.be/I8AYtBh9q8g"
+};
+
+/* ============ Utilidades ============ */
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+const shuffle = a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a;};
+const fr = (a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M = h=>`<span class="m">${h}</span>`;
+
+/* Progreso (opcional, no es esencial si el navegador lo bloquea) */
+const prog = (()=>{ let mem={}; try{ mem=JSON.parse(localStorage.getItem('alg_prog')||'{}'); }catch(e){}
+  return { has:k=>!!mem[k], set(k){ mem[k]=1; try{localStorage.setItem('alg_prog',JSON.stringify(mem));}catch(e){} mark(); } };})();
+function mark(){ document.querySelectorAll('.ruta a').forEach(a=>a.classList.toggle('hecho',prog.has(a.dataset.k))); }
+
+/* Enlaces y video */
+$('#lnkPdf').href = CONFIG.pdf; $('#lnkPpt').href = CONFIG.diapositivas;
+document.querySelectorAll('[data-done]').forEach(a=>a.addEventListener('click',()=>prog.set(a.dataset.done)));
+if(CONFIG.videoEmbed){
+  const b=$('#videoBox'); b.innerHTML=''; b.style.padding=0;
+  const f=document.createElement('iframe'); f.src=CONFIG.videoEmbed; f.title='Video explicativo'; f.allowFullscreen=true;
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'; b.appendChild(f);
+}else if(CONFIG.videoUrl){
+  $('#videoBox').innerHTML=`<div><div class="ico">🎬</div><a class="btn oro" target="_blank" rel="noopener" href="${CONFIG.videoUrl}">Ver el video en YouTube</a></div>`;
+}
+
+/* ============ ACTIVIDAD 1: emparejar ============ */
+const A1 = [
+  ["Un número aumentado en nueve","x + 9"],
+  ["El doble de un número","2x"],
+  ["Siete menos un número","7 − x"],
+  ["Un número menos siete","x − 7"],
+  ["El triple de un número, menos dos","3x − 2"],
+  ["La mitad de un número",fr("x","2")],
+  ["La mitad de la suma de un número y cuatro",fr("x + 4","2")],
+  ["El cuadrado de un número","x²"],
+  ["El doble de la suma de un número y seis","2(x + 6)"],
+  ["El doble de un número, más seis","2x + 6"]
+];
+/* Parejas «parecidas» a propósito: pista específica si se confunden */
+const GEMELAS = {2:3,3:2,8:9,9:8};
+const PISTA = {
+  2:"Ojo: «siete menos un número» empieza con el 7. ¿Qué se le resta a qué?",
+  3:"Ojo: «un número menos siete»: al número se le quita 7. ¿Cuál va primero?",
+  8:"«El doble de la <b>suma</b>…»: primero se suma y después se duplica. ¿Qué hace el paréntesis?",
+  9:"«El doble de un número, <b>más</b> seis»: primero se duplica y después se suma 6."
+};
+let a1 = {};
+function a1Init(){
+  a1 = {sel:null, ok:0, err:0};
+  const F=$('#a1f'), E=$('#a1e');
+  F.innerHTML='<h4>Frases</h4>'; E.innerHTML='<h4>Expresiones</h4>';
+  shuffle(A1.map((_,i)=>i)).forEach(i=>{
+    const b=el('button','opt',A1[i][0]); b.type='button'; b.dataset.i=i; b.onclick=()=>a1Pick('f',b); F.appendChild(b);
+  });
+  shuffle(A1.map((_,i)=>i)).forEach(i=>{
+    const b=el('button','opt expr',A1[i][1]); b.type='button'; b.dataset.i=i; b.onclick=()=>a1Pick('e',b); E.appendChild(b);
+  });
+  a1Txt('', ''); $('#a1p').textContent=0; $('#a1x').textContent=0;
+}
+function a1Txt(t,c){const m=$('#a1m'); m.innerHTML=t; m.className='msg '+c;}
+function a1Pick(side,b){
+  if(b.disabled) return;
+  const same = document.querySelectorAll(`#${side==='f'?'a1f':'a1e'} .opt.sel`);
+  same.forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');
+  const f=$('#a1f .opt.sel'), e=$('#a1e .opt.sel');
+  if(!f||!e){ a1Txt(side==='f'?'Ahora elige la expresión que corresponde.':'Ahora elige la frase que corresponde.',''); return; }
+  const fi=+f.dataset.i, ei=+e.dataset.i;
+  f.classList.remove('sel'); e.classList.remove('sel');
+  if(fi===ei){
+    [f,e].forEach(x=>{x.classList.add('ok'); x.disabled=true;});
+    a1.ok++; $('#a1p').textContent=a1.ok;
+    if(a1.ok===A1.length){
+      a1Txt(`🎉 ¡Completaste las 10 parejas con ${a1.err} intento${a1.err===1?'':'s'} fallido${a1.err===1?'':'s'}!`,'ok');
+      prog.set('a1');
+    } else a1Txt('✔ ¡Correcto!','ok');
+  } else {
+    a1.err++; $('#a1x').textContent=a1.err;
+    [f,e].forEach(x=>{x.classList.add('mal'); setTimeout(()=>x.classList.remove('mal'),600);});
+    const g = GEMELAS[fi]===ei ? PISTA[ei] : null;
+    a1Txt('✖ Esa no es. '+(g || 'Vuelve a leer la frase completa: ¿qué operación se hace primero?'),'mal');
+  }
+}
+$('#a1r').onclick=a1Init;
+
+/* ============ ACTIVIDAD 2: bien / mal ============ */
+const A2 = [
+  {t:"Un número más ocho", e:"x + 8", ok:true,  fb:"Correcto: «más» es sumar."},
+  {t:"El triple de x",     e:"x + 3", ok:false, fb:`Está mal: triple es multiplicar por 3. Lo correcto es ${M("3x")}.`},
+  {t:"Cinco veces un número", e:"5x", ok:true,  fb:"Correcto: «veces» indica multiplicación."},
+  {t:"El doble de x",      e:"x²",    ok:false, fb:`Está mal: ${M("x²")} es x · x (el cuadrado). El doble es ${M("2x")}.`},
+  {t:"Nueve menos un número", e:"9 − x", ok:true, fb:"Correcto: el 9 va primero porque a él se le resta el número."},
+  {t:"Siete menos x",      e:"x − 7", ok:false, fb:`Está mal: el orden importa. Lo correcto es ${M("7 − x")}.`},
+  {t:"La tercera parte de un número", e:fr("x","3"), ok:true, fb:"Correcto: la tercera parte es dividir entre 3."},
+  {t:"Dos números cualesquiera", e:"x y x", ok:false, fb:`Está mal: si son dos números que pueden ser distintos, necesitan letras distintas, por ejemplo ${M("x")} y ${M("y")}.`},
+  {t:"El producto de dos números", e:"xy", ok:true, fb:"Correcto: dos letras juntas significan multiplicación."},
+  {t:"Si x = 5, entonces 2x =", e:"25", ok:false, fb:`Está mal: ${M("2x")} significa 2 · 5 = 10. Los números no se «pegan».`}
+];
+let a2={};
+function a2Init(){
+  a2={n:0,a:0}; const box=$('#a2t'); box.innerHTML='';
+  shuffle(A2.map((_,i)=>i)).forEach(i=>{
+    const c=A2[i], d=el('div','tj');
+    d.innerHTML=`<div class="txt">${c.t} → ${M(c.e)}</div>
+      <div class="bt"><button type="button" data-v="1">✔ Bien</button><button type="button" data-v="0">✖ Mal</button></div>
+      <div class="fb" aria-live="polite"></div>`;
+    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const dijoBien = b.dataset.v==='1', acierta = dijoBien===c.ok;
+      d.classList.add(acierta?'ok':'mal');
+      d.querySelector('.fb').innerHTML=(acierta?'✔ ¡Acertaste! ':'✖ No es así. ')+c.fb;
+      a2.n++; if(acierta)a2.a++;
+      $('#a2n').textContent=a2.n; $('#a2a').textContent=a2.a;
+      if(a2.n===A2.length){
+        const m=$('#a2m'); m.className='msg '+(a2.a>=8?'ok':'');
+        m.textContent = a2.a===A2.length ? '🎉 ¡Perfecto! Detectaste todos los errores.' : `Terminaste con ${a2.a} de ${A2.length} aciertos. Repasa las tarjetas en rojo e inténtalo de nuevo.`;
+        prog.set('a2');
+      }
+    });
+    box.appendChild(d);
+  });
+  $('#a2n').textContent=0; $('#a2a').textContent=0; $('#a2m').textContent='';
+}
+$('#a2r').onclick=a2Init;
+
+/* ============ ACTIVIDAD 3: cuestionario ============ */
+const A3 = [
+  {q:"Tengo cierta cantidad de dinero, x, y mi mamá me regala $5 000. ¿Cuánto tengo?",
+   o:["5000x","x + 5000","x − 5000"], c:1,
+   fb:"Regalar es agregar: al dinero que tenías le sumas 5 000."},
+  {q:`En la expresión ${M("4x + 7")}, ¿cuál es el coeficiente?`,
+   o:["x","7","4"], c:2,
+   fb:"El coeficiente es el número que multiplica a la letra; el 7 está solo, es la constante."},
+  {q:"La edad de Pedro es el doble de la de su hermano, que tiene x años. ¿Cuál es la edad de Pedro?",
+   o:["x²","2x","x + 2"], c:1,
+   fb:`Doble es multiplicar por 2. ${M("x²")} es x · x: con x = 3, el doble es 6 pero el cuadrado es 9.`},
+  {q:`¿Cuánto vale ${M("3x + 5")} si x = 4?`,
+   o:["39","12","17"], c:2,
+   fb:"3x significa 3 · 4 = 12, y luego se suma 5. Los números no se pegan."},
+  {q:`¿${M("2x + 6")} y ${M("2(x + 6)")} son iguales?`,
+   o:["Sí","No"], c:1,
+   fb:"Prueba con x = 2: 2x + 6 = 10, pero 2(x + 6) = 16. El paréntesis cambia qué se hace primero."},
+  {q:`Feria escolar: cada entrada cuesta $3 000 y hay una donación de $20 000. Si venden 15 entradas, ¿cuánto reúnen?`,
+   o:["$45 000","$65 000","$23 015"], c:1,
+   fb:`El total es ${M("3000x + 20 000")}. Con x = 15: 45 000 + 20 000 = 65 000.`}
+];
+let a3={};
+function a3Init(){
+  a3={done:0,ok:0}; const box=$('#a3q'); box.innerHTML=''; $('#a3f').innerHTML='';
+  A3.forEach((p,qi)=>{
+    const d=el('div','preg');
+    const orden=shuffle(p.o.map((_,i)=>i));
+    const fijo = p.o.length===2; // Sí/No se mantiene en orden
+    const idx = fijo ? [0,1] : orden;
+    d.innerHTML=`<div class="q"><small>${qi+1}</small>${p.q}</div>
+      <div class="ops">${idx.map(i=>`<label><input type="radio" name="q${qi}" value="${i}"><span>${p.o[i]}</span></label>`).join('')}</div>
+      <div class="go"><button type="button" class="btn verde" disabled>Comprobar</button></div>
+      <div class="fb" hidden aria-live="polite"></div>`;
+    const btn=d.querySelector('button');
+    d.querySelectorAll('input').forEach(r=>r.onchange=()=>btn.disabled=false);
+    btn.onclick=()=>{
+      const v=+d.querySelector('input:checked').value, bien=v===p.c;
+      d.classList.add(bien?'ok':'mal');
+      d.querySelectorAll('label').forEach(l=>{
+        const i=+l.querySelector('input').value; l.querySelector('input').disabled=true;
+        if(i===p.c) l.classList.add('c'); else if(i===v) l.classList.add('w');
+      });
+      const fb=d.querySelector('.fb'); fb.hidden=false;
+      fb.innerHTML=(bien?'✔ <b>¡Correcto!</b> ':'✖ <b>No es esa.</b> ')+p.fb;
+      d.querySelector('.go').remove();
+      a3.done++; if(bien)a3.ok++;
+      if(a3.done===A3.length) a3Fin();
+    };
+    box.appendChild(d);
+  });
+}
+function a3Fin(){
+  const n=a3.ok, t=A3.length;
+  const msg = n===t?'¡Excelente! Dominas la traducción al lenguaje algebraico.':n>=4?'¡Muy bien! Repasa las explicaciones de las que fallaste.':'Buen intento. Vuelve al video y a la guía, y prueba de nuevo.';
+  const f=$('#a3f'); f.innerHTML=`<div class="final"><h3>${n} de ${t} correctas</h3><p style="margin:0 0 14px">${msg}</p><button class="btn oro" type="button" id="a3r">Intentar de nuevo</button></div>`;
+  $('#a3r').onclick=()=>{a3Init(); $('#act3').scrollIntoView();};
+  prog.set('a3'); f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+(function(){const c=['#3d82c8','#f5973a','#e8607a','#3aa66f'];document.querySelectorAll('.multi').forEach(e=>{e.innerHTML=[...e.textContent].map((l,i)=>`<span style="color:${c[i%4]}">${l}</span>`).join('');e.setAttribute('aria-label',e.textContent)});})();
+a1Init(); a2Init(); a3Init(); mark();
+</script>
+</body>
+</html>
